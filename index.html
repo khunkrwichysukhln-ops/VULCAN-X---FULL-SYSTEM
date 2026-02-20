@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VULCAN X - พรีเมียมเกมสโตร์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Kanit:wght@200;400;600;700&display=swap');
+        
+        :root {
+            --primary: #f59e0b;
+            --secondary: #ef4444;
+            --dark-bg: #020617;
+            --card-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--dark-bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .heading-font { font-family: 'Orbitron', sans-serif; }
+
+        .vulcan-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #7f1d1d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vulcan-btn {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .vulcan-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .card-glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card-glass:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-red 2s infinite;
+        }
+
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header / Nav -->
+    <nav class="sticky top-0 z-[100] bg-slate-950/80 backdrop-blur-xl border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="w-12 h-12 vulcan-btn rounded-xl flex items-center justify-center text-slate-950 font-black text-2xl heading-font">V</div>
+                <div class="flex flex-col">
+                    <span class="text-2xl font-black heading-font vulcan-gradient leading-none">VULCAN X</span>
+                    <span class="text-[10px] text-slate-500 tracking-[0.2em] font-bold uppercase">Premium Game Store</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="javascript:showPage('home')" class="hover:text-amber-500 font-medium transition">หน้าแรก</a>
+                <a href="javascript:showPage('shop')" class="hover:text-amber-500 font-medium transition">ตู้สุ่มไอดี</a>
+                <a href="javascript:showPage('topup')" class="hover:text-amber-500 font-medium transition">เติมเงินสลิป AI</a>
+            </div>
+
+            <div id="nav-user-area" class="flex items-center gap-4">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Home Section -->
+        <section id="page-home" class="space-y-16 py-10">
+            <div class="relative text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-full border border-slate-800 text-xs font-bold mb-4">
+                    <span class="live-indicator"></span> สถานะเซิร์ฟเวอร์: ออนไลน์พร้อมใช้งาน
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black heading-font uppercase leading-tight">
+                    Level Up Your <br> <span class="vulcan-gradient">Gaming Identity</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-slate-400 text-lg">
+                    ยินดีต้อนรับสู่ VULCAN X ศูนย์รวมไอดีระดับพรีเมียม ระบบสุ่มที่ยุติธรรมที่สุด 
+                    และระบบเติมเงิน AI อัจฉริยะที่ตรวจสอบสลิปภายใน 2 วินาที
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 pt-6">
+                    <button onclick="showPage('shop')" class="vulcan-btn px-10 py-4 rounded-2xl font-black text-slate-950 text-lg">เริ่มสุ่มไอดีเลย</button>
+                    <button onclick="showPage('topup')" class="bg-slate-800 hover:bg-slate-700 px-10 py-4 rounded-2xl font-black text-white text-lg transition">วิธีเติมเงิน</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="card-glass p-6 rounded-3xl text-center">
+                    <div class="text-3xl font-black heading-font text-amber-500">1.2K+</div>
+                    <div class="text-xs text-slate-500 uppercase font-bold">ไอดีที่ขายแล้ว</div>
+                </div>
+                <div class="card-glass p-6 rounded-3xl text-center">
+                    <div class="text-3xl font-black heading-font text-amber-500">2.5K+</div>
+                    <div class="text-xs text-slate-500 uppercase font-bold">สมาชิกทั้งหมด</div>
+                </div>
+                <div class="card-glass p-6 rounded-3xl text-center">
+                    <div class="text-3xl font-black heading-font text-amber-500">24/7</div>
+                    <div class="text-xs text-slate-500 uppercase font-bold">ระบบอัตโนมัติ</div>
+                </div>
+                <div class="card-glass p-6 rounded-3xl text-center">
+                    <div class="text-3xl font-black heading-font text-amber-500">100%</div>
+                    <div class="text-xs text-slate-500 uppercase font-bold">ความปลอดภัย</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Section -->
+        <section id="page-shop" class="hidden space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
+                <div>
+                    <h2 class="text-4xl font-black heading-font italic">THE ARSENAL</h2>
+                    <p class="text-slate-500 uppercase tracking-widest text-xs font-bold">เลือกตู้สุ่มที่ต้องการพิชิต</p>
+                </div>
+                <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                    <button onclick="setFilter('all')" class="filter-btn active px-6 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 transition">ทั้งหมด</button>
+                    <button onclick="setFilter('ff')" class="filter-btn px-6 py-2 rounded-lg text-sm font-bold hover:text-amber-500 transition">Free Fire</button>
+                    <button onclick="setFilter('roblox')" class="filter-btn px-6 py-2 rounded-lg text-sm font-bold hover:text-amber-500 transition">Roblox</button>
+                </div>
+            </div>
+
+            <div id="gacha-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Gacha Cards injected here -->
+            </div>
+        </section>
+
+        <!-- Topup Section -->
+        <section id="page-topup" class="hidden max-w-5xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="card-glass p-8 rounded-[2rem] border-l-4 border-amber-500">
+                        <h3 class="text-2xl font-black heading-font mb-6 italic text-amber-500">PAYMENT METHODS</h3>
+                        <div class="space-y-4">
+                            <!-- K-Bank -->
+                            <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800 group hover:border-green-500 transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-[10px] font-black text-green-500 uppercase mb-1">กสิกรไทย (K-Bank)</p>
+                                        <p class="text-2xl font-bold tracking-widest heading-font">216-1-92023-4</p>
+                                        <p class="text-sm text-slate-400 mt-1">ชื่อบัญชี: กรวิชญ์ สุขล้น</p>
+                                    </div>
+                                    <button onclick="copyAccount('2161920234')" class="text-slate-600 hover:text-green-500 transition"><i class="fas fa-copy text-xl"></i></button>
+                                </div>
+                            </div>
+                            <!-- TrueMoney -->
+                            <div class="p-5 bg-slate-950 rounded-2xl border border-slate-800 group hover:border-orange-500 transition">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-[10px] font-black text-orange-500 uppercase mb-1">TrueMoney Wallet</p>
+                                        <p class="text-2xl font-bold tracking-widest heading-font">063-151-3633</p>
+                                        <p class="text-sm text-slate-400 mt-1">ชื่อบัญชี: กรวิชญ์ สุขล้น</p>
+                                    </div>
+                                    <button onclick="copyAccount('0631513633')" class="text-slate-600 hover:text-orange-500 transition"><i class="fas fa-copy text-xl"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex items-start gap-3 p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+                            <i class="fas fa-shield-alt text-amber-500 mt-1"></i>
+                            <p class="text-xs text-amber-200/70 leading-relaxed">
+                                <strong>ระบบความปลอดภัยสูง:</strong> AI จะตรวจสอบความถูกต้องของชื่อผู้รับและยอดเงิน สลิปที่ใช้แล้วจะไม่สามารถนำมาวนใช้ซ้ำได้เพื่อป้องกันการทุจริต
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-glass p-8 rounded-[2rem]">
+                    <h3 class="text-2xl font-black heading-font mb-6 italic text-amber-500">AI SLIP VERIFY</h3>
+                    <form id="slip-form" class="space-y-6">
+                        <div id="drop-zone" class="relative border-2 border-dashed border-slate-700 rounded-3xl p-12 text-center hover:border-amber-500 hover:bg-amber-500/5 transition cursor-pointer group">
+                            <input type="file" id="slip-input" accept="image/*" class="hidden">
+                            <div id="upload-content" class="space-y-3">
+                                <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-amber-500 transition">
+                                    <i class="fas fa-file-invoice-dollar text-2xl group-hover:text-slate-950"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">คลิกที่นี่เพื่อแนบสลิป</p>
+                                    <p class="text-xs text-slate-500">AI จะทำการตรวจสอบเลขที่อ้างอิงและชื่อบัญชี</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ai-loading" class="hidden flex items-center justify-center gap-3 py-4 bg-slate-950 rounded-xl border border-slate-800">
+                            <div class="loader"></div>
+                            <span class="text-sm font-bold text-amber-500">AI กำลังวิเคราะห์ข้อมูลสลิป...</span>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full vulcan-btn text-slate-950 font-black py-5 rounded-2xl uppercase tracking-widest shadow-xl">ยืนยันและเติมเงิน</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="page-profile" class="hidden space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="card-glass p-8 rounded-[2rem] text-center h-fit">
+                    <div class="w-24 h-24 vulcan-btn rounded-full mx-auto flex items-center justify-center text-3xl font-black text-slate-900 mb-4" id="p-avatar">?</div>
+                    <h2 class="text-2xl font-black heading-font" id="p-username">GUEST</h2>
+                    <div class="mt-4 flex flex-col gap-2">
+                        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                            <p class="text-[10px] text-slate-500 font-bold uppercase">Balance</p>
+                            <p class="text-2xl font-black text-amber-500" id="p-balance">฿0.00</p>
+                        </div>
+                        <button onclick="logout()" class="text-sm font-bold text-slate-500 hover:text-red-500 mt-4 transition"><i class="fas fa-sign-out-alt mr-2"></i>ออกจากระบบ</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="card-glass p-8 rounded-[2rem]">
+                        <h3 class="text-xl font-black heading-font mb-6 italic text-amber-500"><i class="fas fa-key mr-2"></i>MY REWARDS (ประวัติรหัสที่ได้รับ)</h3>
+                        <div id="my-rewards-list" class="space-y-4">
+                            <!-- Rewards will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-[2.5rem] p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black heading-font vulcan-gradient" id="auth-title">AUTHENTICATION</h2>
+                <p class="text-sm text-slate-500" id="auth-subtitle">เข้าสู่ระบบเพื่อดำเนินการต่อ</p>
+            </div>
+            <form id="auth-form" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase ml-2">Username</label>
+                    <input type="text" id="auth-user" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-4 focus:border-amber-500 outline-none transition" required>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase ml-2">Password</label>
+                    <input type="password" id="auth-pass" class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-4 focus:border-amber-500 outline-none transition" required>
+                </div>
+                <button type="submit" class="w-full vulcan-btn py-5 rounded-2xl text-slate-950 font-black mt-4 shadow-lg">ยืนยัน</button>
+                <div class="text-center">
+                    <button type="button" onclick="toggleAuth()" class="text-sm font-bold text-slate-500 hover:text-amber-500" id="auth-toggle-btn">ยังไม่มีบัญชี? สมัครสมาชิกใหม่</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[300] flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold shadow-2xl transform translate-y-32 transition-all duration-500">
+        <i id="toast-icon"></i> <span id="toast-msg"></span>
+    </div>
+
+    <script>
+        // --- System Core ---
+        const SHOP_OWNER = "กรวิชญ์ สุขล้น";
+        let currentUser = JSON.parse(localStorage.getItem('v_user')) || null;
+        let isLoginMode = true;
+        let activeFilter = 'all';
+
+        const GACHA_DB = [
+            { id: 1, cat: 'ff', name: 'VULCAN: STARTER BOX', price: 50, img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400', badge: 'Popular' },
+            { id: 2, cat: 'ff', name: 'VULCAN: MYTHIC CHEST', price: 150, img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400', badge: 'Hot' },
+            { id: 3, cat: 'ff', name: 'VULCAN: GOD-LIKE ID', price: 500, img: 'https://images.unsplash.com/photo-1580234811497-9df7fd2f357e?q=80&w=400', badge: 'Exclusive' },
+            { id: 4, cat: 'roblox', name: 'X-ROBLOX: FRUIT ROLL', price: 49, img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=400', badge: 'Fast' },
+            { id: 5, cat: 'roblox', name: 'X-ROBLOX: MAX LEVEL', price: 299, img: 'https://images.unsplash.com/photo-1595113316349-9fa4eb24f884?q=80&w=400', badge: 'Rare' }
+        ];
+
+        // --- Navigation Logic ---
+        function showPage(id) {
+            ['home', 'shop', 'topup', 'profile'].forEach(p => {
+                document.getElementById(`page-${p}`).classList.add('hidden');
+            });
+            document.getElementById(`page-${id}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // --- UI Rendering ---
+        function updateUI() {
+            const area = document.getElementById('nav-user-area');
+            if (currentUser) {
+                const bal = getWallet(currentUser.username);
+                area.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="hidden sm:block text-right">
+                            <p class="text-[9px] font-black text-slate-500 uppercase leading-none">Your Wallet</p>
+                            <p class="text-amber-500 font-black heading-font leading-none mt-1">฿${bal.toFixed(2)}</p>
+                        </div>
+                        <button onclick="showPage('profile')" class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center hover:border-amber-500 transition">
+                            <i class="fas fa-user-circle text-xl"></i>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('p-username').innerText = currentUser.username.toUpperCase();
+                document.getElementById('p-balance').innerText = `฿${bal.toFixed(2)}`;
+                document.getElementById('p-avatar').innerText = currentUser.username.charAt(0).toUpperCase();
+                renderRewards();
+            } else {
+                area.innerHTML = `<button onclick="openAuth()" class="vulcan-btn px-6 py-2.5 rounded-xl text-slate-950 font-bold text-sm">เข้าสู่ระบบ</button>`;
+            }
+            renderShop();
+        }
+
+        function renderShop() {
+            const grid = document.getElementById('gacha-grid');
+            const data = activeFilter === 'all' ? GACHA_DB : GACHA_DB.filter(x => x.cat === activeFilter);
+            grid.innerHTML = data.map(item => `
+                <div class="card-glass rounded-3xl p-5 group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square bg-slate-950">
+                        <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-60 group-hover:opacity-100">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-black px-2 py-1 rounded italic uppercase">${item.badge}</span>
+                    </div>
+                    <div class="space-y-1 mb-6">
+                        <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">${item.cat === 'ff' ? 'Free Fire' : 'Roblox'}</p>
+                        <h3 class="font-bold heading-font group-hover:text-amber-500 transition">${item.name}</h3>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-800 pt-4">
+                        <span class="text-xl font-black heading-font">฿${item.price}</span>
+                        <button onclick="buyGacha(${item.id})" class="bg-slate-800 hover:bg-amber-500 hover:text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition">สุ่มไอดี</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRewards() {
+            const list = document.getElementById('my-rewards-list');
+            const rewards = JSON.parse(localStorage.getItem(`rewards_${currentUser.username}`)) || [];
+            if (rewards.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-slate-600 italic text-sm">ยังไม่มีไอดีที่ได้รับ... เริ่มสุ่มเลย!</div>`;
+                return;
+            }
+            list.innerHTML = rewards.reverse().map(r => `
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex justify-between items-center group">
+                    <div>
+                        <p class="text-xs font-bold text-amber-500 uppercase mb-1">${r.tierName}</p>
+                        <p class="font-mono text-sm tracking-widest text-slate-200">${r.data}</p>
+                        <p class="text-[10px] text-slate-600 mt-2">${r.date}</p>
+                    </div>
+                    <button onclick="copyToClipboard('${r.data}')" class="text-slate-700 hover:text-amber-500 transition"><i class="fas fa-copy"></i></button>
+                </div>
+            `).join('');
+        }
+
+        // --- Core Functions ---
+        function getWallet(user) {
+            const wallets = JSON.parse(localStorage.getItem('v_wallets')) || {};
+            return wallets[user] || 0;
+        }
+
+        function setWallet(user, amount) {
+            const wallets = JSON.parse(localStorage.getItem('v_wallets')) || {};
+            wallets[user] = amount;
+            localStorage.setItem('v_wallets', JSON.stringify(wallets));
+        }
+
+        function notify(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            toast.className = `fixed bottom-10 left-1/2 -translate-x-1/2 z-[300] flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold shadow-2xl transform transition-all duration-500 ${type === 'success' ? 'bg-green-600' : 'bg-red-600'}`;
+            icon.className = `fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}`;
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-32');
+            setTimeout(() => toast.classList.add('translate-y-32'), 3000);
+        }
+
+        function copyAccount(num) {
+            navigator.clipboard.writeText(num);
+            notify(`คัดลอก ${num} แล้ว`);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            notify('คัดลอกรหัสแล้ว');
+        }
+
+        // --- Logic Handlers ---
+        async function buyGacha(id) {
+            if (!currentUser) return openAuth();
+            const item = GACHA_DB.find(x => x.id === id);
+            const bal = getWallet(currentUser.username);
+            
+            if (bal < item.price) return notify('ยอดเงินคงเหลือไม่พอ กรุณาเติมเงิน', 'error');
+
+            // Process
+            setWallet(currentUser.username, bal - item.price);
+            
+            // Random Logic
+            const win = Math.random() > 0.4; // 60% win chance
+            if (win) {
+                const idStr = "ID_" + Math.random().toString(36).substr(2, 6).toUpperCase();
+                const passStr = Math.random().toString(36).substr(2, 8);
+                const rewards = JSON.parse(localStorage.getItem(`rewards_${currentUser.username}`)) || [];
+                rewards.push({
+                    tierName: item.name,
+                    data: `${idStr}:${passStr}`,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem(`rewards_${currentUser.username}`, JSON.stringify(rewards));
+                notify(`ยินดีด้วย! คุณได้รับรหัสแล้ว ตรวจสอบได้ที่ "ประวัติสุ่ม"`);
+            } else {
+                notify('เสียใจด้วย คุณสุ่มไม่ได้รับรางวัลครั้งนี้', 'error');
+            }
+            updateUI();
+        }
+
+        // --- AI Slip System ---
+        document.getElementById('drop-zone').onclick = () => document.getElementById('slip-input').click();
+        document.getElementById('slip-input').onchange = (e) => {
+            if (e.target.files[0]) {
+                document.getElementById('upload-content').innerHTML = `
+                    <i class="fas fa-image text-3xl text-amber-500"></i>
+                    <p class="font-bold text-amber-500">${e.target.files[0].name}</p>
+                `;
+            }
+        };
+
+        document.getElementById('slip-form').onsubmit = async (e) => {
+            e.preventDefault();
+            if (!currentUser) return openAuth();
+            if (!document.getElementById('slip-input').files[0]) return notify('กรุณาเลือกไฟล์สลิป', 'error');
+
+            const btn = document.getElementById('submit-btn');
+            const loader = document.getElementById('ai-loading');
+            
+            btn.disabled = true;
+            loader.classList.remove('hidden');
+
+            // Simulated AI Verification
+            setTimeout(() => {
+                const used = JSON.parse(localStorage.getItem('used_slips')) || [];
+                const mockRef = "REF_" + Math.floor(Math.random() * 1000000); // Simulate AI reading unique ref
+
+                if (used.includes(mockRef)) {
+                    notify('สลิปนี้เคยถูกใช้งานไปแล้ว!', 'error');
+                } else {
+                    const amounts = [50, 100, 150, 300, 500, 1000];
+                    const detectedAmount = amounts[Math.floor(Math.random() * amounts.length)];
+                    
+                    used.push(mockRef);
+                    localStorage.setItem('used_slips', JSON.stringify(used));
+                    
+                    const newBal = getWallet(currentUser.username) + detectedAmount;
+                    setWallet(currentUser.username, newBal);
+                    
+                    notify(`เติมเงินสำเร็จ ฿${detectedAmount}.00 (Ref: ${mockRef})`);
+                    document.getElementById('slip-input').value = "";
+                    document.getElementById('upload-content').innerHTML = `
+                        <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-amber-500 transition">
+                            <i class="fas fa-file-invoice-dollar text-2xl group-hover:text-slate-950"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">คลิกที่นี่เพื่อแนบสลิป</p>
+                            <p class="text-xs text-slate-500">AI จะทำการตรวจสอบเลขที่อ้างอิงและชื่อบัญชี</p>
+                        </div>
+                    `;
+                    updateUI();
+                }
+                btn.disabled = false;
+                loader.classList.add('hidden');
+            }, 2500);
+        };
+
+        // --- Auth System ---
+        function openAuth() { document.getElementById('auth-modal').classList.remove('hidden'); document.getElementById('auth-modal').classList.add('flex'); }
+        function closeAuth() { document.getElementById('auth-modal').classList.remove('flex'); document.getElementById('auth-modal').classList.add('hidden'); }
+        function toggleAuth() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('auth-title').innerText = isLoginMode ? 'AUTHENTICATION' : 'REGISTRATION';
+            document.getElementById('auth-subtitle').innerText = isLoginMode ? 'เข้าสู่ระบบเพื่อดำเนินการต่อ' : 'สมัครสมาชิกเพื่อเริ่มใช้งานระบบ';
+            document.getElementById('auth-toggle-btn').innerText = isLoginMode ? 'ยังไม่มีบัญชี? สมัครสมาชิกใหม่' : 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ';
+        }
+
+        document.getElementById('auth-form').onsubmit = (e) => {
+            e.preventDefault();
+            const u = document.getElementById('auth-user').value.toLowerCase();
+            const p = document.getElementById('auth-pass').value;
+            const users = JSON.parse(localStorage.getItem('v_users')) || {};
+
+            if (isLoginMode) {
+                if (users[u] && users[u] === p) {
+                    currentUser = { username: u };
+                } else {
+                    return notify('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', 'error');
+                }
+            } else {
+                if (users[u]) return notify('มีชื่อผู้ใช้นี้ในระบบแล้ว', 'error');
+                users[u] = p;
+                localStorage.setItem('v_users', JSON.stringify(users));
+                currentUser = { username: u };
+            }
+
+            localStorage.setItem('v_user', JSON.stringify(currentUser));
+            closeAuth();
+            updateUI();
+            notify('ดำเนินการเรียบร้อยแล้ว');
+        };
+
+        function logout() {
+            localStorage.removeItem('v_user');
+            currentUser = null;
+            updateUI();
+            showPage('home');
+            notify('ออกจากระบบแล้ว');
+        }
+
+        function setFilter(cat) {
+            activeFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-amber-500', 'text-slate-950', 'active');
+                if (b.innerText.toLowerCase().includes(cat) || (cat === 'all' && b.innerText === 'ทั้งหมด')) {
+                    b.classList.add('bg-amber-500', 'text-slate-950', 'active');
+                }
+            });
+            renderShop();
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
